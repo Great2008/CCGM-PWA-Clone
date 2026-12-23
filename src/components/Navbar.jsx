@@ -316,7 +316,7 @@ export default function Navbar() {
           </div>
           <button onClick={()=>setMenuOpen(false)} style={{color:'rgba(255,255,255,0.6)',background:'none',border:'none',cursor:'pointer',display:'flex',alignItems:'center'}} aria-label="Close menu"><X size={22} /></button>
         </div>
-        <nav style={{padding:'10px 0',flex:1}}>
+        <nav style={{padding:'8px 0',flex:1}}>
           {/* Mobile Search */}
           <div style={{ padding: '10px 16px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -335,38 +335,33 @@ export default function Navbar() {
               >Go</button>
             </div>
           </div>
-          {NAV_LINKS.map(({to,label,Icon})=>(
-            <Link key={to} to={to} style={{
-              display:'flex', alignItems:'center', gap:12, padding:'12px 22px',
-              color:pathname===to?'var(--gold)':'rgba(255,255,255,0.82)',
-              fontWeight:pathname===to?700:400,fontSize:'0.95rem',textDecoration:'none',
-              borderLeft:pathname===to?'3px solid var(--gold)':'3px solid transparent',
-              transition:'all 0.2s',
-            }}><Icon size={18} /> {label}</Link>
-          ))}
-          <LiveLink mobile />
-          {activeProg && (
-            <Link to="/programme" style={{
-              display:'flex', alignItems:'center', gap:12, padding:'12px 22px',
-              color: pathname==='/programme' ? 'var(--gold)' : '#fbbf24',
-              fontWeight:700, fontSize:'0.95rem', textDecoration:'none',
-              borderLeft: pathname==='/programme' ? '3px solid var(--gold)' : '3px solid rgba(251,191,36,0.4)',
-              background:'rgba(251,191,36,0.06)',
-            }}><Calendar size={18} /> Programme</Link>
-          )}
-          <Link to="/notifications"
-            onClick={() => { localStorage.setItem(BELL_SEEN_KEY, new Date().toISOString()); setUnread(0) }}
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 22px', color: pathname === '/notifications' ? 'var(--gold)' : 'rgba(255,255,255,0.82)', fontWeight: pathname === '/notifications' ? 700 : 400, fontSize: '0.95rem', textDecoration: 'none', borderLeft: pathname === '/notifications' ? '3px solid var(--gold)' : '3px solid transparent' }}>
-            <span style={{ display:'inline-flex', alignItems:'center', gap:12 }}><Bell size={18} /> Notifications</span>
-            {unread > 0 && <span style={{ background: '#ef4444', color: 'white', borderRadius: 10, padding: '1px 7px', fontSize: '0.7rem', fontWeight: 900 }}>{unread}</span>}
-          </Link>
-          <button
-            onClick={toggleTheme}
-            style={{ display:'flex', alignItems:'center', gap:12, width:'100%', padding:'12px 22px', background:'transparent', border:'none', cursor:'pointer', fontFamily:'var(--font-body)', color:'rgba(255,255,255,0.75)', fontSize:'0.95rem', borderLeft:'3px solid transparent', textAlign:'left' }}
-          >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-            <span>{dark ? 'Light Mode' : 'Dark Mode'}</span>
-          </button>
+          <div className="mobile-menu-grid">
+            {NAV_LINKS.map(({to,label,Icon})=>(
+              <Link key={to} to={to} className="mobile-menu-link" style={{
+                color:pathname===to?'var(--gold)':'rgba(255,255,255,0.82)',
+                fontWeight:pathname===to?700:400,
+                borderColor:pathname===to?'var(--gold)':'rgba(255,255,255,0.08)',
+              }}><Icon size={17} /> {label}</Link>
+            ))}
+            <LiveLink mobile />
+            {activeProg && (
+              <Link to="/programme" className="mobile-menu-link" style={{
+                color: pathname==='/programme' ? 'var(--gold)' : '#fbbf24',
+                fontWeight:700, borderColor:'rgba(251,191,36,0.35)',
+                background:'rgba(251,191,36,0.06)',
+              }}><Calendar size={17} /> Programme</Link>
+            )}
+            <Link to="/notifications" className="mobile-menu-link"
+              onClick={() => { localStorage.setItem(BELL_SEEN_KEY, new Date().toISOString()); setUnread(0) }}
+              style={{color:pathname==='/notifications'?'var(--gold)':'rgba(255,255,255,0.82)',fontWeight:pathname==='/notifications'?700:400}}>
+              <Bell size={17} /> Notifications
+              {unread > 0 && <span style={{marginLeft:'auto',background:'#ef4444',color:'white',borderRadius:10,padding:'1px 7px',fontSize:'0.68rem',fontWeight:900}}>{unread}</span>}
+            </Link>
+            <button className="mobile-menu-link" onClick={toggleTheme}>
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
+              <span>{dark ? 'Light Mode' : 'Dark Mode'}</span>
+            </button>
+          </div>
 
           <div style={{ margin:'12px 20px 6px', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(255,255,255,0.35)' }}>Language</div>
           <div style={{ padding:'0 14px 10px', display:'flex', flexWrap:'wrap', gap:6 }}>
@@ -378,13 +373,15 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div style={{margin:'12px 20px 6px',fontSize:'0.65rem',fontWeight:700,letterSpacing:'0.18em',textTransform:'uppercase',color:'rgba(255,255,255,0.35)'}}>Offline Resources</div>
-          {OFFLINE_LINKS.map(({to,label,Icon})=>(
-            <Link key={to} to={to} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'10px 22px',color:'rgba(255,255,255,0.75)',fontSize:'0.9rem',textDecoration:'none'}}>
-              <span style={{ display:'inline-flex', alignItems:'center', gap:10 }}><Icon size={16} /> {label}</span>
-              <span style={{fontSize:'0.62rem',color:'var(--brand-light)',fontWeight:700,display:'inline-flex',alignItems:'center',gap:3}}><CheckCircle2 size={11} /> Offline</span>
-            </Link>
-          ))}
+          <div style={{margin:'10px 20px 5px',fontSize:'0.62rem',fontWeight:700,letterSpacing:'0.16em',textTransform:'uppercase',color:'rgba(255,255,255,0.35)'}}>More & Offline Resources</div>
+          <div className="mobile-menu-grid mobile-more-grid">
+            {OFFLINE_LINKS.map(({to,label,Icon})=>(
+              <Link key={to} to={to} className="mobile-menu-link mobile-resource-link" style={{color:pathname===to?'var(--gold)':'rgba(255,255,255,0.75)',fontWeight:pathname===to?700:400}}>
+                <Icon size={16} /> <span>{label}</span>
+                <span className="mobile-offline-tag"><CheckCircle2 size={10} /> Offline</span>
+              </Link>
+            ))}
+          </div>
         </nav>
         <div style={{padding:'16px 20px 32px',borderTop:'1px solid rgba(255,255,255,0.08)'}}>
           {user ? (
@@ -450,6 +447,48 @@ export default function Navbar() {
 
       <style>{`
         @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+        .mobile-menu-grid {
+          display:grid;
+          grid-template-columns:repeat(2,minmax(0,1fr));
+          gap:6px;
+          padding:8px 14px;
+        }
+        .mobile-menu-link {
+          min-width:0;
+          min-height:40px;
+          display:flex;
+          align-items:center;
+          gap:8px;
+          padding:8px 10px;
+          border:1px solid rgba(255,255,255,0.08);
+          border-radius:9px;
+          color:rgba(255,255,255,0.82);
+          background:rgba(255,255,255,0.035);
+          font:500 0.82rem var(--font-body);
+          text-decoration:none;
+          text-align:left;
+          line-height:1.2;
+        }
+        .mobile-menu-link svg { flex-shrink:0; }
+        .mobile-more-grid { padding-top:5px; }
+        .mobile-resource-link { min-height:38px; gap:7px; font-size:0.76rem; }
+        .mobile-offline-tag {
+          margin-left:auto;
+          display:inline-flex;
+          align-items:center;
+          gap:3px;
+          color:var(--brand-light);
+          font-size:0.58rem;
+          font-weight:700;
+          flex-shrink:0;
+        }
+        .mobile-menu-grid > a[href="/live"] {
+          padding:8px 10px;
+          border:1px solid rgba(255,255,255,0.08);
+          border-radius:9px;
+          background:rgba(255,255,255,0.035);
+          font-size:0.82rem;
+        }
         .mobile-bottom-nav {
           display: none;
           position: fixed;
