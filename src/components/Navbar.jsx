@@ -170,111 +170,34 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <div className="desktop-nav" style={{display:'flex',alignItems:'center',gap:2}}>
-            {NAV_LINKS.map(({to,label,Icon})=>(
-              <Link key={to} to={to} style={{
-                display:'inline-flex', alignItems:'center', gap:5,
-                color: pathname===to ? 'var(--gold)' : 'rgba(255,255,255,0.82)',
-                fontWeight: pathname===to ? 700 : 500,
-                fontSize:'0.82rem', padding:'6px 10px', borderRadius:6,
-                textDecoration:'none', transition:'color 0.2s', whiteSpace:'nowrap',
-              }}
-              onMouseEnter={e=>{if(pathname!==to)e.target.style.color='white'}}
-              onMouseLeave={e=>{if(pathname!==to)e.target.style.color='rgba(255,255,255,0.82)'}}>
-                <Icon size={14} /> {label}
-              </Link>
-            ))}
-
-            {/* Live link */}
-            <LiveLink />
-
-            {/* Programme link — only when active */}
-            {activeProg && (
-              <Link to="/programme" style={{
-                display:'inline-flex', alignItems:'center', gap:5,
-                color: pathname==='/programme' ? 'var(--gold)' : '#fbbf24',
-                fontWeight: 700, fontSize:'0.82rem', padding:'6px 10px', borderRadius:6,
-                textDecoration:'none', transition:'color 0.2s', whiteSpace:'nowrap',
-                background:'rgba(251,191,36,0.12)', border:'1px solid rgba(251,191,36,0.25)',
-              }}><Calendar size={14} /> Programme</Link>
-            )}
-
-            {/* Offline dropdown */}
-            <div style={{position:'relative'}}>
-              <button onClick={()=>setOfflineOpen(o=>!o)} style={{
-                color:'rgba(255,255,255,0.82)',fontSize:'0.82rem',padding:'6px 10px',
-                borderRadius:6,background:'transparent',border:'none',cursor:'pointer',
-                display:'flex',alignItems:'center',gap:5,fontFamily:'var(--font-body)',whiteSpace:'nowrap',
-              }}>
-                <WifiOff size={14} /> Offline {offlineOpen ? <ChevronUp size={12} style={{opacity:0.7}} /> : <ChevronDown size={12} style={{opacity:0.7}} />}
-              </button>
-              {offlineOpen&&(
-                <div style={{position:'absolute',top:'calc(100% + 8px)',right:0,background:'var(--white, white)',borderRadius:12,padding:8,boxShadow:'0 12px 40px rgba(0,0,0,0.18)',minWidth:220,border:'1px solid rgba(0,0,0,0.06)',zIndex:200}}>
-                  {OFFLINE_LINKS.map(({to,label,sub,Icon})=>(
-                    <Link key={to} to={to} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 14px',borderRadius:8,textDecoration:'none',transition:'background 0.15s'}}
-                    onMouseEnter={e=>e.currentTarget.style.background='var(--brand-pale)'}
-                    onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-                      <Icon size={16} style={{color:'var(--brand-mid)',marginTop:2,flexShrink:0}} />
-                      <div>
-                        <div style={{color:'var(--brand-deep)',fontWeight:700,fontSize:'0.86rem'}}>{label}</div>
-                        <div style={{color:'var(--text-light)',fontSize:'0.7rem',marginTop:1,display:'flex',alignItems:'center',gap:4}}>
-                          {sub} · <span style={{color:'var(--brand-light)',fontWeight:700,display:'inline-flex',alignItems:'center',gap:2}}><CheckCircle2 size={10} /> Offline</span>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Language picker */}
-            <div style={{ position: 'relative' }}>
-              <button
-                onClick={() => { setLangOpen(o => !o); window.__loadGoogleTranslate && window.__loadGoogleTranslate() }}
-                title="Translate"
-                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 10px', borderRadius: 6, background: langOpen ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.08)', border: 'none', cursor: 'pointer', color: currentLang !== 'en' ? 'var(--gold)' : 'rgba(255,255,255,0.82)', fontSize: '0.82rem', fontFamily: 'var(--font-body)', fontWeight: currentLang !== 'en' ? 700 : 500, transition: 'all 0.2s', whiteSpace: 'nowrap' }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.16)'}
-                onMouseLeave={e => e.currentTarget.style.background = langOpen ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.08)'}
-              >
-                <Globe size={14} /> {LANGUAGES.find(l => l.code === currentLang)?.label || 'English'}
-                {langOpen ? <ChevronUp size={12} style={{opacity:0.7}} /> : <ChevronDown size={12} style={{opacity:0.7}} />}
-              </button>
-              {langOpen && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, background: 'white', borderRadius: 12, padding: 8, boxShadow: '0 12px 40px rgba(0,0,0,0.18)', minWidth: 180, border: '1px solid rgba(0,0,0,0.06)', zIndex: 200 }}>
-                  <div style={{ padding: '6px 12px 8px', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#94a3b8' }}>Select Language</div>
-                  {LANGUAGES.map(lang => (
-                    <button key={lang.code} onClick={() => { setLangOpen(false); setGoogleTranslateCookie(lang.code) }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '9px 12px', borderRadius: 8, border: 'none', background: currentLang === lang.code ? 'var(--brand-pale)' : 'transparent', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: currentLang === lang.code ? 'var(--brand-deep)' : '#374151', fontWeight: currentLang === lang.code ? 700 : 400, textAlign: 'left', transition: 'background 0.15s' }}
-                      onMouseEnter={e => { if (currentLang !== lang.code) e.currentTarget.style.background = '#f8fafc' }}
-                      onMouseLeave={e => { if (currentLang !== lang.code) e.currentTarget.style.background = 'transparent' }}>
-                      <span style={{ fontSize: '1.1rem' }}>{lang.flag}</span>
-                      {lang.label}
-                      {currentLang === lang.code && <Check size={14} style={{ marginLeft: 'auto', color: 'var(--brand-mid)' }} />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Search button */}
-            <button
-              onClick={() => setSearchOpen(s => !s)}
-              title="Search"
-              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background: searchOpen ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', color:'white', flexShrink:0, transition:'background 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.16)'}
-              onMouseLeave={e => e.currentTarget.style.background = searchOpen ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.08)'}
-            ><Search size={16} /></button>
-
-            {/* Dark mode toggle */}
-            <button
-              onClick={toggleTheme}
-              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background:'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', color: dark ? 'var(--gold)' : 'white', flexShrink:0, transition:'background 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.16)'}
-              onMouseLeave={e => e.currentTarget.style.background='rgba(255,255,255,0.08)'}
-            >{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
-
-            {/* Notifications bell */}
-            <Link to="/notifications"
+            <div style={{padding:'18px 22px 12px',display:'grid',gap:24}}>
+            <section>
+              <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>Worship</div>
+              <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
+                <Link to="/live" style={{color:'white'}}>Live</Link> · <Link to="/sermons" style={{color:'white'}}>Sermons</Link> · <Link to="/studio" style={{color:'white'}}>Studio</Link> · <Link to="/sabbath-school" style={{color:'white'}}>Sabbath School</Link>
+              </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>Join the service, or watch it again.</div>
+              {activeProg&&<Link to="/programme" style={{display:'inline-block',marginTop:6,color:'var(--gold)',fontSize:'.82rem',fontWeight:800}}>Current programme →</Link>}
+            </section>
+            <section>
+              <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>Read</div>
+              <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
+                <Link to="/bible" style={{color:'white'}}>Bible</Link> · <Link to="/hymnal" style={{color:'white'}}>Hymnal</Link> · <Link to="/devotional" style={{color:'white'}}>Devotional</Link> · <Link to="/podcast" style={{color:'white'}}>A Moment a Day</Link> · <Link to="/newsletter" style={{color:'white'}}>Chronicle</Link>
+              </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>The Word and our publication, even offline.</div>
+            </section>
+            <section>
+              <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>Community</div>
+              <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
+                <Link to="/prayer-wall" style={{color:'white'}}>Prayer Wall</Link> · <Link to="/timeline" style={{color:'white'}}>Timeline</Link> · <Link to="/events" style={{color:'white'}}>Events</Link> · <Link to="/find-church" style={{color:'white'}}>Find a Church</Link>
+              </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>Pray, share and gather with the family.</div>
+            </section>
+            <section>
+              <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>About</div>
+              <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
+                <Link to="/about" style={{color:'white'}}>About us</Link> · <Link to="/contact" style={{color:'white'}}>Contact</Link>
+              </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>Who we are and how to reach us.</div>
+            </section>
+          </div>
+          <Link to="/notifications"
               onClick={() => { localStorage.setItem(BELL_SEEN_KEY, new Date().toISOString()); setUnread(0) }}
               style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', marginLeft: 4, flexShrink: 0, textDecoration: 'none', color:'white', transition: 'background 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.16)'}
