@@ -42,9 +42,12 @@ const DailyVerseBanner = lazy(() => import('./components/DailyVerseBanner'))
 const FabMenu = lazy(() => import('./components/FabMenu'))
 
 class AppErrorBoundary extends React.Component {
-  constructor(props) { super(props); this.state = { error: null } }
+  constructor(props) { super(props); this.state = { error: null, info: null } }
   static getDerivedStateFromError(error) { return { error } }
-  componentDidCatch(error, info) { console.error('CCG route render failed:', error, info.componentStack) }
+  componentDidCatch(error, info) {
+    this.setState({ info })
+    console.error('CCG route render failed:', error, info.componentStack)
+  }
   render() {
     if (this.state.error) return (
       <div role="alert" style={{minHeight:'60vh',padding:'110px 24px 48px',display:'grid',placeItems:'center',background:'var(--off-white,#f8faf8)',color:'var(--text-dark,#173321)',fontFamily:'system-ui,sans-serif'}}>
@@ -52,6 +55,10 @@ class AppErrorBoundary extends React.Component {
           <h1 style={{fontSize:23,marginBottom:12}}>This page couldn't load</h1>
           <p style={{lineHeight:1.6,marginBottom:14}}>CCG World encountered an error while displaying this page. The rest of the site is still available.</p>
           <pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',textAlign:'left',fontSize:11,background:'#f1f5f2',padding:12,borderRadius:8,color:'#7f1d1d'}}>{String(this.state.error?.message || this.state.error)}</pre>
+          <details style={{marginTop:12,textAlign:'left',fontSize:11,color:'var(--text-dark,#173321)'}}>
+            <summary style={{cursor:'pointer',fontWeight:700}}>Technical details (for support)</summary>
+            <pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',marginTop:8,fontSize:10}}>{[this.state.error?.stack, this.state.info?.componentStack].filter(Boolean).join('\\n\\nReact component stack:\\n')}</pre>
+          </details>
           <button onClick={() => window.location.reload()} style={{marginTop:16,padding:'12px 22px',border:0,borderRadius:24,background:'#166534',color:'#fff',fontWeight:700}}>Reload page</button>
         </div>
       </div>
