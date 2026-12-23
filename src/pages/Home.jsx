@@ -156,10 +156,46 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="artifact-replay">
-          <small>Missed the service?</small><h2>Watch it <em>again.</em></h2>
-          <p>{latestSermon ? latestSermon.title + (latestSermon.duration ? ' · ' + latestSermon.duration : '') : 'Latest service recording and messages from CCGM.'}</p>
-          <Link to="/sermons">Watch replay</Link>
+        <section
+          className="artifact-replay"
+          style={{
+            position: 'relative',
+            isolation: 'isolate',
+            overflow: 'hidden',
+            background: latestSermon?.thumbnail
+              ? `linear-gradient(90deg, rgba(5,24,12,.94) 0%, rgba(5,24,12,.76) 52%, rgba(5,24,12,.28) 100%), url("${latestSermon.thumbnail}") center/cover no-repeat`
+              : 'linear-gradient(135deg, #0a2612 0%, #166534 58%, #0b3b24 100%)',
+            color: '#fff',
+            borderRadius: 22,
+            padding: 'clamp(36px,6vw,72px)',
+            minHeight: 280,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            gap: 12,
+          }}
+        >
+          <small style={{ color: '#fcd34d', fontWeight: 800, letterSpacing: '.14em', textTransform: 'uppercase' }}>Missed the service?</small>
+          <h2 style={{ color: '#fff', margin: 0 }}>
+            {latestSermon?.video_url
+              ? <>Watch it <em>again.</em></>
+              : latestSermon?.audio_url
+                ? <>Listen to the <em>message.</em></>
+                : <>Explore the <em>message.</em></>}
+          </h2>
+          <p style={{ color: 'rgba(255,255,255,.88)', maxWidth: 620, margin: 0 }}>
+            {latestSermon
+              ? <>{latestSermon.title}{latestSermon.preacher ? ` · ${latestSermon.preacher}` : ''}{latestSermon.duration ? ` · ${latestSermon.duration}` : ''}</>
+              : 'Catch up on recent messages and highlights from CCGM.'}
+          </p>
+          {latestSermon?.video_url ? (
+            <a href={latestSermon.video_url} target="_blank" rel="noreferrer" className="btn btn-gold" style={{ marginTop: 8 }}>▶ Watch Service Replay</a>
+          ) : latestSermon?.audio_url ? (
+            <a href={latestSermon.audio_url} target="_blank" rel="noreferrer" className="btn btn-gold" style={{ marginTop: 8 }}>♫ Listen to Sermon</a>
+          ) : (
+            <Link to="/sermons" className="btn btn-gold" style={{ marginTop: 8 }}>Explore Sermon &amp; Highlights</Link>
+          )}
         </section>
 
         <section className="artifact-section" id="read">
