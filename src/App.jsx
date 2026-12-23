@@ -1,158 +1,164 @@
-import React, { useEffect, lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
-import { AuthProvider, useAuth } from './contexts/AuthContext'
-import { ThemeProvider } from './contexts/ThemeContext'
-import Navbar     from './components/Navbar'
-import Footer     from './components/Footer'
-import RouteSEO   from './components/RouteSEO'
-import useMaintenanceMode from './hooks/useMaintenanceMode'
-import IdleGuard from './components/IdleGuard'
+import { useAuth } from './contexts/AuthContext'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import RouteSEO from './components/RouteSEO'
 
-// Lazy-load non-critical UI components — not needed for first paint
+// ==========================================
+// LAZY-LOADED PAGES
+// ==========================================
+const Home             = lazy(() => import('./pages/Home'))
+const About            = lazy(() => import('./pages/About'))
+const Sermons          = lazy(() => import('./pages/Sermons'))
+const Events           = lazy(() => import('./pages/Events'))
+const Studio           = lazy(() => import('./pages/Studio'))
+const Blog             = lazy(() => import('./pages/Blog'))
+const Newsletter       = lazy(() => import('./pages/Newsletter'))
+const Gallery          = lazy(() => import('./pages/Gallery'))
+const SabbathSchool    = lazy(() => import('./pages/SabbathSchool'))
+const FindChurch       = lazy(() => import('./pages/FindChurch'))
+const Timeline         = lazy(() => import('./pages/Timeline'))
+const PrayerWall       = lazy(() => import('./pages/PrayerWall'))
+const Contact          = lazy(() => import('./pages/Contact'))
+const Live             = lazy(() => import('./pages/Live'))
+const Programme        = lazy(() => import('./pages/Programme'))
+const Bible            = lazy(() => import('./pages/Bible'))
+const Hymnal           = lazy(() => import('./pages/Hymnal'))
+const Devotional       = lazy(() => import('./pages/Devotional'))
+const Podcast          = lazy(() => import('./pages/Podcast'))
+const DivineService    = lazy(() => import('./pages/DivineService'))
+const TenCommandments  = lazy(() => import('./pages/TenCommandments'))
+const Search           = lazy(() => import('./pages/Search'))
+const Notifications    = lazy(() => import('./pages/Notifications'))
+const Profile          = lazy(() => import('./pages/Profile'))
+const Ticket           = lazy(() => import('./pages/Ticket'))
+const Verify           = lazy(() => import('./pages/Verify'))
+const Certificate      = lazy(() => import('./pages/Certificate'))
+const AdminApp         = lazy(() => import('./pages/admin/AdminApp'))
+const NotFound         = lazy(() => import('./pages/NotFound'))
+
+// ==========================================
+// DEFERRED GLOBAL OVERLAYS
+// ==========================================
 const PushPrompt       = lazy(() => import('./components/PushPrompt'))
 const SuspensionNotice = lazy(() => import('./components/SuspensionNotice'))
 const DailyVerseBanner = lazy(() => import('./components/DailyVerseBanner'))
+const FabMenu          = lazy(() => import('./components/FabMenu'))
 
-// Eagerly load Home and Maintenance — always needed on first paint
-import Home       from './pages/Home'
-import Maintenance from './pages/Maintenance'
-
-// All other pages lazy-loaded — only downloaded when user navigates to them
-const Sermons      = lazy(() => import('./pages/Sermons'))
-const Events       = lazy(() => import('./pages/Events'))
-const About        = lazy(() => import('./pages/About'))
-const Contact      = lazy(() => import('./pages/Contact'))
-const Gallery      = lazy(() => import('./pages/Gallery'))
-const Blog         = lazy(() => import('./pages/Blog'))
-const Newsletter   = lazy(() => import('./pages/Newsletter'))
-const Bible        = lazy(() => import('./pages/Bible'))
-const Hymnal       = lazy(() => import('./pages/Hymnal'))
-const Devotional   = lazy(() => import('./pages/Devotional'))
-const Podcast      = lazy(() => import('./pages/Podcast'))
-const DivineService   = lazy(() => import('./pages/DivineService'))
-const TenCommandments = lazy(() => import('./pages/TenCommandments'))
-const Timeline     = lazy(() => import('./pages/Timeline'))
-const Live         = lazy(() => import('./pages/Live'))
-const SabbathSchool  = lazy(() => import('./pages/SabbathSchool'))
-const Notifications  = lazy(() => import('./pages/Notifications'))
-const FindChurch     = lazy(() => import('./pages/FindChurch'))
-const PrayerWall     = lazy(() => import('./pages/PrayerWall'))
-const Studio         = lazy(() => import('./pages/Studio'))
-const Profile        = lazy(() => import('./pages/Profile'))
-const Search         = lazy(() => import('./pages/Search'))
-const Certificate    = lazy(() => import('./pages/Certificate'))
-const Guidelines     = lazy(() => import('./pages/Guidelines'))
-const NotFound       = lazy(() => import('./pages/NotFound'))
-const Verify         = lazy(() => import('./pages/Verify'))
-const Programme      = lazy(() => import('./pages/Programme'))
-const Ticket          = lazy(() => import('./pages/Ticket'))
-
-function AppInner() {
-  const { user } = useAuth()
-  const [showDeferred, setShowDeferred] = React.useState(false)
-  const { enabled, message, eta } = useMaintenanceMode()
-  // This clone can run independently of the main site's maintenance window.
-  const maintenanceDisabled = import.meta.env.VITE_DISABLE_MAINTENANCE_MODE === 'true'
-
-  // Defer non-critical components until after LCP
-  // DailyVerseBanner, PushPrompt load only after page is interactive
+/**
+ * ScrollToTop — smoothly resets scroll position on route change
+ * unless a URL hash anchor (e.g. #subscribe) is present.
+ */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    const t = setTimeout(() => setShowDeferred(true), 3000)
-    return () => clearTimeout(t)
+    if (hash) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+  return null
+}
+
+/**
+ * PageLoader — minimal, theme-aware fallback while lazy routes load.
+ */
+function PageLoader() {
+  return (
+    <div
+      style={{
+        minHeight: '60vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 12,
+        paddingTop: 66,
+      }}
+    >
+      <div
+        style={{
+          width: 34,
+          height: 34,
+          borderRadius: '50%',
+          border: '3px solid rgba(22,101,52,0.18)',
+          borderTopColor: 'var(--gold, #f59e0b)',
+          animation: 'ccg-spin 0.75s linear infinite',
+        }}
+      />
+      <style>{`@keyframes ccg-spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  )
+}
+
+export default function App() {
+  const { pathname } = useLocation()
+  const { user } = useAuth()
+  const [showDeferred, setShowDeferred] = useState(false)
+
+  // Mount deferred global overlays slightly after initial paint
+  useEffect(() => {
+    const id = setTimeout(() => setShowDeferred(true), 600)
+    return () => clearTimeout(id)
   }, [])
 
-  // While maintenance mode is on, show ONLY the maintenance page —
-  // no Navbar/Footer/routes. /admin is a separate app (see main.jsx)
-  // and is never affected, so it always stays reachable to switch
-  // this back off.
-  if (enabled && !maintenanceDisabled) {
-    return (
-      <>
-        <Maintenance message={message} eta={eta} />
-        <Analytics />
-      </>
-    )
-  }
+  const isAdmin = pathname.startsWith('/admin')
 
   return (
     <>
-      <Navbar />
-      <main style={{ overflowX: 'hidden' }}>
-        <Suspense fallback={<div style={{minHeight:'60vh'}} />}>
-        <RouteSEO />
-        <Routes>
-          <Route path="/"           element={<Home />} />
-          <Route path="/sermons"    element={<Sermons />} />
-          <Route path="/events"     element={<Events />} />
-          <Route path="/about"      element={<About />} />
-          <Route path="/contact"    element={<Contact />} />
-          <Route path="/gallery"    element={<Gallery />} />
-          <Route path="/blog"       element={<Blog />} />
-          <Route path="/blog/:id"   element={<Blog />} />
-          <Route path="/newsletter" element={<Newsletter />} />
-          <Route path="/bible"      element={<Bible />} />
-          <Route path="/hymnal"     element={<Hymnal />} />
-          <Route path="/devotional" element={<Devotional />} />
-          <Route path="/podcast"    element={<Podcast />} />
-          <Route path="/divine-service"   element={<DivineService />} />
-          <Route path="/ten-commandments" element={<TenCommandments />} />
-          <Route path="/timeline"   element={<Timeline />} />
-          <Route path="/live"       element={<Live />} />
-          <Route path="/sabbath-school" element={<SabbathSchool />} />
-          <Route path="/notifications"  element={<Notifications />} />
-          <Route path="/find-church"     element={<FindChurch />} />
-          <Route path="/prayer-wall"     element={<PrayerWall />} />
-          <Route path="/studio"          element={<Studio />} />
-          <Route path="/profile"         element={<Profile />} />
-          <Route path="/search"          element={<Search />} />
-          <Route path="/certificate"      element={<Certificate />} />
-          <Route path="/verify"           element={<Verify />} />
-          <Route path="/programme"        element={<Programme />} />
-          <Route path="/ticket"           element={<Ticket />} />
-          <Route path="/meal-ticket"      element={<LegacyTicketRedirect />} />
-          <Route path="/guidelines"       element={<Guidelines />} />
-          <Route path="*"                 element={<NotFound />} />
-        </Routes>
+      <ScrollToTop />
+      <RouteSEO />
+
+      {!isAdmin && <Navbar />}
+
+      <main style={{ minHeight: isAdmin ? '100vh' : 'calc(100vh - 66px)' }}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/"                 element={<Home />} />
+            <Route path="/about"            element={<About />} />
+            <Route path="/sermons"          element={<Sermons />} />
+            <Route path="/events"           element={<Events />} />
+            <Route path="/studio"           element={<Studio />} />
+            <Route path="/blog"             element={<Blog />} />
+            <Route path="/newsletter"       element={<Newsletter />} />
+            <Route path="/gallery"          element={<Gallery />} />
+            <Route path="/sabbath-school"   element={<SabbathSchool />} />
+            <Route path="/find-church"      element={<FindChurch />} />
+            <Route path="/timeline"         element={<Timeline />} />
+            <Route path="/prayer-wall"      element={<PrayerWall />} />
+            <Route path="/contact"          element={<Contact />} />
+            <Route path="/live"             element={<Live />} />
+            <Route path="/programme"        element={<Programme />} />
+            <Route path="/bible"            element={<Bible />} />
+            <Route path="/hymnal"           element={<Hymnal />} />
+            <Route path="/devotional"       element={<Devotional />} />
+            <Route path="/podcast"          element={<Podcast />} />
+            <Route path="/divine-service"   element={<DivineService />} />
+            <Route path="/ten-commandments" element={<TenCommandments />} />
+            <Route path="/search"           element={<Search />} />
+            <Route path="/notifications"    element={<Notifications />} />
+            <Route path="/profile"          element={<Profile />} />
+            <Route path="/ticket"           element={<Ticket />} />
+            <Route path="/verify"           element={<Verify />} />
+            <Route path="/certificate"      element={<Certificate />} />
+            <Route path="/admin/*"          element={<AdminApp />} />
+            <Route path="*"                 element={<NotFound />} />
+          </Routes>
         </Suspense>
       </main>
-      <Footer />
-      {showDeferred && (
+
+      {!isAdmin && <Footer />}
+
+      {!isAdmin && showDeferred && (
         <Suspense fallback={null}>
           <PushPrompt user={user} />
           <SuspensionNotice />
           <DailyVerseBanner />
+          <FabMenu />
         </Suspense>
       )}
+
       <Analytics />
     </>
-  )
-}
-
-// Old links (emails, bookmarks, QR links) used /meal-ticket: send them to /ticket, keeping ?event=...
-function LegacyTicketRedirect() {
-  const { search } = useLocation()
-  return <Navigate to={`/ticket${search}`} replace />
-}
-
-export default function App() {
-  // Let the HTML splash show for 2.5s then fade out (600ms transition)
-  useEffect(() => {
-    const t = setTimeout(() => window.__ccgHideSplash?.(), 2500)
-    return () => clearTimeout(t)
-  }, [])
-
-  return (
-    <HelmetProvider>
-      <ThemeProvider>
-        <AuthProvider>
-          <IdleGuard />
-          <BrowserRouter>
-            <AppInner />
-          </BrowserRouter>
-        </AuthProvider>
-      </ThemeProvider>
-    </HelmetProvider>
   )
 }
