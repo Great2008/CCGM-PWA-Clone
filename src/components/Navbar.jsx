@@ -42,16 +42,11 @@ function setGoogleTranslateCookie(lang) {
 
 const NAV_LINKS = [
   { to:'/',               label:'Home',         Icon: Home },
-  { to:'/sermons',        label:'Sermons',      Icon: BookOpen },
   { to:'/events',         label:'Events',       Icon: Calendar },
-  { to:'/studio',         label:'Studio',       Icon: Clapperboard },
   { to:'/about',          label:'About',        Icon: Info },
-  { to:'/blog',           label:'Blog',         Icon: FileText },
-  { to:'/newsletter#subscribe', label:'The Chronicle', Icon: Newspaper },
   { to:'/gallery',        label:'Gallery',      Icon: ImageIcon },
   { to:'/sabbath-school', label:'Sabbath',      Icon: BookOpen },
   { to:'/find-church',    label:'Find Church',  Icon: Church },
-  { to:'/timeline',       label:'Timeline',     Icon: Globe },
   { to:'/prayer-wall',    label:'Prayer Wall',  Icon: HeartHandshake },
   { to:'/contact',        label:'Contact',      Icon: Phone },
 ]
@@ -174,14 +169,14 @@ export default function Navbar() {
             <section>
               <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>Worship</div>
               <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
-                <Link to="/live" style={{color:'white'}}>Live</Link> · <Link to="/sermons" style={{color:'white'}}>Sermons</Link> · <Link to="/studio" style={{color:'white'}}>Studio</Link> · <Link to="/sabbath-school" style={{color:'white'}}>Sabbath School</Link>
+                <Link to="/live" style={{color:'white'}}>Live</Link> · <Link to="/studio" style={{color:'white'}}>CCG Studio</Link> · <Link to="/sabbath-school" style={{color:'white'}}>Sabbath School</Link>
               </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>Join the service, or watch it again.</div>
               {activeProg&&<Link to="/programme" style={{display:'inline-block',marginTop:6,color:'var(--gold)',fontSize:'.82rem',fontWeight:800}}>Current programme →</Link>}
             </section>
             <section>
               <div style={{fontSize:'.68rem',letterSpacing:'.16em',textTransform:'uppercase',fontWeight:800,color:'var(--gold)',marginBottom:5}}>Read</div>
               <div style={{fontSize:'1.12rem',fontWeight:800,lineHeight:1.8}}>
-                <Link to="/bible" style={{color:'white'}}>Bible</Link> · <Link to="/hymnal" style={{color:'white'}}>Hymnal</Link> · <Link to="/devotional" style={{color:'white'}}>Devotional</Link> · <Link to="/podcast" style={{color:'white'}}>A Moment a Day</Link> · <Link to="/newsletter" style={{color:'white'}}>Chronicle</Link>
+                <Link to="/read" style={{color:'white'}}>Open Read</Link> · <Link to="/bible" style={{color:'white'}}>Bible</Link> · <Link to="/hymnal" style={{color:'white'}}>Hymnal</Link> · <Link to="/devotional" style={{color:'white'}}>Daily Word</Link> · <Link to="/blog" style={{color:'white'}}>Blog</Link> · <Link to="/newsletter" style={{color:'white'}}>The Chronicle</Link> · <Link to="/sermons" style={{color:'white'}}>Sermons</Link>
               </div><div style={{fontSize:'.78rem',color:'#b9d6c3'}}>The Word and our publication, even offline.</div>
             </section>
             <section>
@@ -227,19 +222,7 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Hamburger */}
-          <button className="hamburger" onClick={()=>setMenuOpen(o=>!o)}
-            style={{display:'none',flexDirection:'column',gap:5,background:'none',border:'none',cursor:'pointer',padding:6}}
-            aria-label="Menu">
-            {[0,1,2].map(i=>(
-              <span key={i} style={{
-                display:'block',width:24,height:2.5,background:'white',borderRadius:2,
-                transform: menuOpen ? (i===0?'translateY(7.5px) rotate(45deg)':i===2?'translateY(-7.5px) rotate(-45deg)':'scaleX(0)') : 'none',
-                opacity: menuOpen&&i===1?0:1,
-                transition:'transform 0.28s,opacity 0.2s',
-              }} />
-            ))}
-          </button>
+          
         </div>
       </nav>
 
@@ -431,8 +414,8 @@ export default function Navbar() {
       <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
         {[
           { to:'/',         Icon: Home,     label:'Home' },
-          { to:'/bible',    Icon: BookOpen, label:'Read' },
-          { to:'/sermons',  Icon: Clapperboard, label:'Watch' },
+          { to:'/read',    Icon: BookOpen, label:'Read' },
+          { to:'/studio',  Icon: Clapperboard, label:'Watch' },
           { to:'/timeline', Icon: Globe,    label:'Community' },
         ].map(({ to, Icon, label }) => {
           const active = pathname === to
@@ -498,12 +481,10 @@ export default function Navbar() {
         }
         @media(max-width:960px){
           .desktop-nav{display:none!important;}
-          .hamburger{display:flex!important;}
           .mobile-bottom-nav{display:grid!important;}
           body{padding-bottom:62px;}
         }
         @media(min-width:961px){
-          .hamburger{display:none!important;}
           .mobile-bottom-nav{display:none!important;}
         }
       `}</style>
