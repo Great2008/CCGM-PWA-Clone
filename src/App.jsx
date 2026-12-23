@@ -36,7 +36,7 @@ const Profile          = lazy(() => import('./pages/Profile'))
 const Ticket           = lazy(() => import('./pages/Ticket'))
 const Verify           = lazy(() => import('./pages/Verify'))
 const Certificate      = lazy(() => import('./pages/Certificate'))
-const AdminApp         = lazy(() => import('./pages/admin/AdminApp'))
+const AdminApp         = lazy(() => import('./admin/AdminApp'))
 const NotFound         = lazy(() => import('./pages/NotFound'))
 
 // ==========================================
