@@ -103,7 +103,7 @@ export default function FabMenu() {
         .ccg-fab-container {
           position: fixed;
           right: 16px;
-          bottom: 24px;
+          bottom: 92px;
           z-index: 995;
           display: flex;
           flex-direction: column;
@@ -112,7 +112,7 @@ export default function FabMenu() {
         }
         @media (max-width: 960px) {
           .ccg-fab-container {
-            bottom: 80px;
+            bottom: 142px;
           }
         }
       `}</style>
