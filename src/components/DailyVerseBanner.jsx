@@ -95,7 +95,7 @@ export default function DailyVerseBanner() {
             border: '1px solid rgba(245,158,11,0.35)',
             cursor: 'pointer',
             width: '100%',
-            maxWidth: 420,
+            maxWidth: 'none',
             transition: 'transform 0.15s',
           }}
           onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.015)')}
@@ -134,7 +134,7 @@ export default function DailyVerseBanner() {
         <div
           style={{
             width: '100%',
-            maxWidth: 420,
+            maxWidth: 'none',
             borderRadius: 22,
             background: 'linear-gradient(155deg, var(--brand-deep, #0a2612), #14532d)',
             color: 'white',
@@ -254,7 +254,7 @@ export default function DailyVerseBanner() {
         @media (max-width: 960px) {
           .ccg-daily-verse-wrap {
             bottom: 76px;
-            padding-right: 78px;
+            padding-right: 16px;
           }
         }
       `}</style>
