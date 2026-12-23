@@ -53,6 +53,8 @@ function AppInner() {
   const { user } = useAuth()
   const [showDeferred, setShowDeferred] = React.useState(false)
   const { enabled, message, eta } = useMaintenanceMode()
+  // This clone can run independently of the main site's maintenance window.
+  const maintenanceDisabled = import.meta.env.VITE_DISABLE_MAINTENANCE_MODE === 'true'
 
   // Defer non-critical components until after LCP
   // DailyVerseBanner, PushPrompt load only after page is interactive
@@ -65,7 +67,7 @@ function AppInner() {
   // no Navbar/Footer/routes. /admin is a separate app (see main.jsx)
   // and is never affected, so it always stays reachable to switch
   // this back off.
-  if (enabled) {
+  if (enabled && !maintenanceDisabled) {
     return (
       <>
         <Maintenance message={message} eta={eta} />
