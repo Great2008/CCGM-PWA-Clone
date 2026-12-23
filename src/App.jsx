@@ -22,6 +22,7 @@ const FindChurch       = lazy(() => import('./pages/FindChurch'))
 const Timeline         = lazy(() => import('./pages/Timeline'))
 const PrayerWall       = lazy(() => import('./pages/PrayerWall'))
 const Contact          = lazy(() => import('./pages/Contact'))
+const Guidelines       = lazy(() => import('./pages/Guidelines'))
 const Live             = lazy(() => import('./pages/Live'))
 const Programme        = lazy(() => import('./pages/Programme'))
 const Bible            = lazy(() => import('./pages/Bible'))
@@ -128,6 +129,7 @@ export default function App() {
             <Route path="/timeline"         element={<Timeline />} />
             <Route path="/prayer-wall"      element={<PrayerWall />} />
             <Route path="/contact"          element={<Contact />} />
+            <Route path="/guidelines"       element={<Guidelines />} />
             <Route path="/live"             element={<Live />} />
             <Route path="/programme"        element={<Programme />} />
             <Route path="/bible"            element={<Bible />} />
