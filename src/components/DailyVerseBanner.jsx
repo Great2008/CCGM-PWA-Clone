@@ -2,6 +2,16 @@ import { useState, useEffect } from 'react'
 import { BookOpen, X, Share2, Check } from 'lucide-react'
 import supabase from '../lib/supabase'
 
+const BG_COLORS = [
+  { label:'Deep Green', value:'linear-gradient(135deg,#0a2612,#166534)' },
+  { label:'Gold Amber', value:'linear-gradient(135deg,#92400e,#d97706)' },
+  { label:'Royal Blue', value:'linear-gradient(135deg,#1e3a5f,#2563eb)' },
+  { label:'Deep Purple', value:'linear-gradient(135deg,#3b0764,#7c3aed)' },
+  { label:'Crimson', value:'linear-gradient(135deg,#7f1d1d,#dc2626)' },
+  { label:'Teal', value:'linear-gradient(135deg,#0f3460,#0d9488)' },
+]
+const DEFAULT_BG = BG_COLORS[0].value
+
 const DISMISS_KEY = 'ccg-daily-verse-dismissed'
 
 const FALLBACK_VERSE = {
@@ -251,3 +261,5 @@ export default function DailyVerseBanner() {
     </div>
   )
 }
+
+export { BG_COLORS, DEFAULT_BG }
