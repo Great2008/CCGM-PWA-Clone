@@ -217,7 +217,7 @@ function ReactionBar({ reactions=[], currentUserId, onReact, postId }) {
                   title={r.label}
                   style={{
                     padding:'6px 10px', borderRadius:20, border:`1.5px solid ${active?r.color:'#e2e8f0'}`,
-                    background:active?r.color+'18':'white', cursor:'pointer', fontSize:'1rem',
+                    background:active?r.color+'18':'white', cursor:'pointer',
                     display:'flex', alignItems:'center', gap:4, fontFamily:'var(--font-body)',
                     fontSize:'0.82rem', color:active?r.color:'var(--text-mid)', fontWeight:active?700:400
                   }}>
