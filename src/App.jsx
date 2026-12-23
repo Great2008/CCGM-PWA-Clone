@@ -103,6 +103,7 @@ export default function App() {
   }, [])
 
   const isAdmin = pathname.startsWith('/admin')
+  const isHome = pathname === '/'
 
   return (
     <>
@@ -147,7 +148,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      {!isAdmin && <Footer />}
+      {!isAdmin && !isHome && <Footer />}
 
       {!isAdmin && showDeferred && (
         <Suspense fallback={null}>
