@@ -5,6 +5,12 @@ import { useTheme } from '../contexts/ThemeContext'
 import supabase from '../lib/supabase'
 import { getSiteSetting, setSiteSettingCache } from '../lib/siteSettings'
 import AppDownloadBanner from './AppDownloadBanner'
+import {
+  Home, BookOpen, Calendar, Clapperboard, Info, FileText, Newspaper,
+  Image as ImageIcon, Church, Globe, HeartHandshake, Phone, Radio,
+  Music, Sunrise, Mic, ScrollText, Search, Sun, Moon, Bell,
+  ChevronUp, ChevronDown, Check, Menu, X, WifiOff, CheckCircle2, Plus
+} from 'lucide-react'
 
 const BELL_SEEN_KEY = 'ccg-notif-last-seen'
 
@@ -35,27 +41,27 @@ function setGoogleTranslateCookie(lang) {
 }
 
 const NAV_LINKS = [
-  { to:'/',         label:'🏠Home' },
-  { to:'/sermons',  label:'📒Sermons' },
-  { to:'/events',   label:'🌆Events' },
-  { to:'/studio',   label:'🎬 Studio' },
-  { to:'/about',    label:'ℹ️About' },
-  { to:'/blog',     label:'🧑‍💻Blog' },
-  { to:'/newsletter#subscribe', label:'📰 The Chronicle' },
-  { to:'/gallery',  label:'🖼️Gallery' },
-  { to:'/sabbath-school', label:'📖 Sabbath' },
-  { to:'/find-church', label:'⛪ Find Church' },
-  { to:'/timeline', label:'🌐 Timeline' },
-  { to:'/prayer-wall', label:'🙏 Prayer Wall' },
-  { to:'/contact',  label:'☎️Contact' },
+  { to:'/',               label:'Home',         Icon: Home },
+  { to:'/sermons',        label:'Sermons',      Icon: BookOpen },
+  { to:'/events',         label:'Events',       Icon: Calendar },
+  { to:'/studio',         label:'Studio',       Icon: Clapperboard },
+  { to:'/about',          label:'About',        Icon: Info },
+  { to:'/blog',           label:'Blog',         Icon: FileText },
+  { to:'/newsletter#subscribe', label:'The Chronicle', Icon: Newspaper },
+  { to:'/gallery',        label:'Gallery',      Icon: ImageIcon },
+  { to:'/sabbath-school', label:'Sabbath',      Icon: BookOpen },
+  { to:'/find-church',    label:'Find Church',  Icon: Church },
+  { to:'/timeline',       label:'Timeline',     Icon: Globe },
+  { to:'/prayer-wall',    label:'Prayer Wall',  Icon: HeartHandshake },
+  { to:'/contact',        label:'Contact',      Icon: Phone },
 ]
 
 const OFFLINE_LINKS = [
-  { to:'/bible',          label:'📖 Bible',          sub:'Full KJV offline' },
-  { to:'/hymnal',         label:'🎵 Hymnal',          sub:'Songs & lyrics' },
-  { to:'/devotional',     label:'🌅 Daily Word',      sub:'365 devotionals' },
-  { to:'/podcast',        label:'🎙 A Moment a Day', sub:'1-5 min episodes' },
-  { to:'/divine-service', label:'🛐 Divine Service',  sub:'Sabbath, sermons & more' },
+  { to:'/bible',          label:'Bible',          sub:'Full KJV offline',     Icon: BookOpen },
+  { to:'/hymnal',         label:'Hymnal',         sub:'Songs & lyrics',       Icon: Music },
+  { to:'/devotional',     label:'Daily Word',     sub:'365 devotionals',      Icon: Sunrise },
+  { to:'/podcast',        label:'A Moment a Day', sub:'1-5 min episodes',     Icon: Mic },
+  { to:'/divine-service', label:'Divine Service', sub:'Sabbath, sermons & more', Icon: ScrollText },
 ]
 
 export default function Navbar() {
@@ -137,7 +143,7 @@ export default function Navbar() {
       borderLeft: mobile ? (pathname==='/live' ? '3px solid var(--gold)' : '3px solid transparent') : 'none',
     }}>
       {isLive && <span style={{width:7,height:7,borderRadius:'50%',background:'#ff4444',animation:'blink 1s infinite',display:'inline-block',flexShrink:0}} />}
-      📡 Live{isLive ? ' Now' : ''}
+      <Radio size={mobile ? 18 : 14} /> Live{isLive ? ' Now' : ''}
     </Link>
   )
 
@@ -164,8 +170,9 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <div className="desktop-nav" style={{display:'flex',alignItems:'center',gap:2}}>
-            {NAV_LINKS.map(({to,label})=>(
+            {NAV_LINKS.map(({to,label,Icon})=>(
               <Link key={to} to={to} style={{
+                display:'inline-flex', alignItems:'center', gap:5,
                 color: pathname===to ? 'var(--gold)' : 'rgba(255,255,255,0.82)',
                 fontWeight: pathname===to ? 700 : 500,
                 fontSize:'0.82rem', padding:'6px 10px', borderRadius:6,
@@ -173,7 +180,7 @@ export default function Navbar() {
               }}
               onMouseEnter={e=>{if(pathname!==to)e.target.style.color='white'}}
               onMouseLeave={e=>{if(pathname!==to)e.target.style.color='rgba(255,255,255,0.82)'}}>
-                {label}
+                <Icon size={14} /> {label}
               </Link>
             ))}
 
@@ -183,11 +190,12 @@ export default function Navbar() {
             {/* Programme link — only when active */}
             {activeProg && (
               <Link to="/programme" style={{
+                display:'inline-flex', alignItems:'center', gap:5,
                 color: pathname==='/programme' ? 'var(--gold)' : '#fbbf24',
                 fontWeight: 700, fontSize:'0.82rem', padding:'6px 10px', borderRadius:6,
                 textDecoration:'none', transition:'color 0.2s', whiteSpace:'nowrap',
                 background:'rgba(251,191,36,0.12)', border:'1px solid rgba(251,191,36,0.25)',
-              }}>📅 Programme</Link>
+              }}><Calendar size={14} /> Programme</Link>
             )}
 
             {/* Offline dropdown */}
@@ -195,16 +203,23 @@ export default function Navbar() {
               <button onClick={()=>setOfflineOpen(o=>!o)} style={{
                 color:'rgba(255,255,255,0.82)',fontSize:'0.82rem',padding:'6px 10px',
                 borderRadius:6,background:'transparent',border:'none',cursor:'pointer',
-                display:'flex',alignItems:'center',gap:4,fontFamily:'var(--font-body)',whiteSpace:'nowrap',
-              }}>📴 Offline <span style={{fontSize:'0.55rem',opacity:0.6}}>{offlineOpen?'▲':'▼'}</span></button>
+                display:'flex',alignItems:'center',gap:5,fontFamily:'var(--font-body)',whiteSpace:'nowrap',
+              }}>
+                <WifiOff size={14} /> Offline {offlineOpen ? <ChevronUp size={12} style={{opacity:0.7}} /> : <ChevronDown size={12} style={{opacity:0.7}} />}
+              </button>
               {offlineOpen&&(
-                <div style={{position:'absolute',top:'calc(100% + 8px)',right:0,background:'var(--white, white)',borderRadius:12,padding:8,boxShadow:'0 12px 40px rgba(0,0,0,0.18)',minWidth:210,border:'1px solid rgba(0,0,0,0.06)',zIndex:200}}>
-                  {OFFLINE_LINKS.map(({to,label,sub})=>(
-                    <Link key={to} to={to} style={{display:'block',padding:'10px 14px',borderRadius:8,textDecoration:'none',transition:'background 0.15s'}}
+                <div style={{position:'absolute',top:'calc(100% + 8px)',right:0,background:'var(--white, white)',borderRadius:12,padding:8,boxShadow:'0 12px 40px rgba(0,0,0,0.18)',minWidth:220,border:'1px solid rgba(0,0,0,0.06)',zIndex:200}}>
+                  {OFFLINE_LINKS.map(({to,label,sub,Icon})=>(
+                    <Link key={to} to={to} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 14px',borderRadius:8,textDecoration:'none',transition:'background 0.15s'}}
                     onMouseEnter={e=>e.currentTarget.style.background='var(--brand-pale)'}
                     onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-                      <div style={{color:'var(--brand-deep)',fontWeight:700,fontSize:'0.86rem'}}>{label}</div>
-                      <div style={{color:'var(--text-light)',fontSize:'0.7rem',marginTop:1}}>{sub} · <span style={{color:'var(--brand-light)',fontWeight:700}}>✅ Offline</span></div>
+                      <Icon size={16} style={{color:'var(--brand-mid)',marginTop:2,flexShrink:0}} />
+                      <div>
+                        <div style={{color:'var(--brand-deep)',fontWeight:700,fontSize:'0.86rem'}}>{label}</div>
+                        <div style={{color:'var(--text-light)',fontSize:'0.7rem',marginTop:1,display:'flex',alignItems:'center',gap:4}}>
+                          {sub} · <span style={{color:'var(--brand-light)',fontWeight:700,display:'inline-flex',alignItems:'center',gap:2}}><CheckCircle2 size={10} /> Offline</span>
+                        </div>
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -216,12 +231,12 @@ export default function Navbar() {
               <button
                 onClick={() => { setLangOpen(o => !o); window.__loadGoogleTranslate && window.__loadGoogleTranslate() }}
                 title="Translate"
-                style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 6, background: langOpen ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.08)', border: 'none', cursor: 'pointer', color: currentLang !== 'en' ? 'var(--gold)' : 'rgba(255,255,255,0.82)', fontSize: '0.82rem', fontFamily: 'var(--font-body)', fontWeight: currentLang !== 'en' ? 700 : 500, transition: 'all 0.2s', whiteSpace: 'nowrap' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 10px', borderRadius: 6, background: langOpen ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.08)', border: 'none', cursor: 'pointer', color: currentLang !== 'en' ? 'var(--gold)' : 'rgba(255,255,255,0.82)', fontSize: '0.82rem', fontFamily: 'var(--font-body)', fontWeight: currentLang !== 'en' ? 700 : 500, transition: 'all 0.2s', whiteSpace: 'nowrap' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.16)'}
                 onMouseLeave={e => e.currentTarget.style.background = langOpen ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.08)'}
               >
-                🌐 {LANGUAGES.find(l => l.code === currentLang)?.label || 'English'}
-                <span style={{ fontSize: '0.55rem', opacity: 0.6 }}>{langOpen ? '▲' : '▼'}</span>
+                <Globe size={14} /> {LANGUAGES.find(l => l.code === currentLang)?.label || 'English'}
+                {langOpen ? <ChevronUp size={12} style={{opacity:0.7}} /> : <ChevronDown size={12} style={{opacity:0.7}} />}
               </button>
               {langOpen && (
                 <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, background: 'white', borderRadius: 12, padding: 8, boxShadow: '0 12px 40px rgba(0,0,0,0.18)', minWidth: 180, border: '1px solid rgba(0,0,0,0.06)', zIndex: 200 }}>
@@ -233,7 +248,7 @@ export default function Navbar() {
                       onMouseLeave={e => { if (currentLang !== lang.code) e.currentTarget.style.background = 'transparent' }}>
                       <span style={{ fontSize: '1.1rem' }}>{lang.flag}</span>
                       {lang.label}
-                      {currentLang === lang.code && <span style={{ marginLeft: 'auto', color: 'var(--brand-mid)', fontSize: '0.8rem' }}>✓</span>}
+                      {currentLang === lang.code && <Check size={14} style={{ marginLeft: 'auto', color: 'var(--brand-mid)' }} />}
                     </button>
                   ))}
                 </div>
@@ -244,29 +259,29 @@ export default function Navbar() {
             <button
               onClick={() => setSearchOpen(s => !s)}
               title="Search"
-              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background: searchOpen ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', fontSize:'1rem', flexShrink:0, transition:'background 0.2s' }}
+              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background: searchOpen ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', color:'white', flexShrink:0, transition:'background 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.16)'}
               onMouseLeave={e => e.currentTarget.style.background = searchOpen ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.08)'}
-            >🔍</button>
+            ><Search size={16} /></button>
 
             {/* Dark mode toggle */}
             <button
               onClick={toggleTheme}
               title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background:'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', fontSize:'1rem', flexShrink:0, transition:'background 0.2s' }}
+              style={{ display:'flex', alignItems:'center', justifyContent:'center', width:34, height:34, borderRadius:'50%', background:'rgba(255,255,255,0.08)', border:'none', cursor:'pointer', color: dark ? 'var(--gold)' : 'white', flexShrink:0, transition:'background 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.16)'}
               onMouseLeave={e => e.currentTarget.style.background='rgba(255,255,255,0.08)'}
-            >{dark ? '☀️' : '🌙'}</button>
+            >{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
 
             {/* Notifications bell */}
             <Link to="/notifications"
               onClick={() => { localStorage.setItem(BELL_SEEN_KEY, new Date().toISOString()); setUnread(0) }}
-              style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', marginLeft: 4, flexShrink: 0, textDecoration: 'none', transition: 'background 0.2s' }}
+              style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', marginLeft: 4, flexShrink: 0, textDecoration: 'none', color:'white', transition: 'background 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.16)'}
               onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
               title="Notifications"
             >
-              <span style={{ fontSize: '1rem' }}>🔔</span>
+              <Bell size={16} />
               {unread > 0 && (
                 <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 8, background: '#ef4444', color: 'white', fontSize: '0.62rem', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3px', border: '2px solid rgba(10,38,18,0.97)' }}>
                   {unread > 9 ? '9+' : unread}
@@ -327,6 +342,7 @@ export default function Navbar() {
             }}
           >
             <div style={{ display:'flex', gap:8, alignItems:'center' }}>
+              <Search size={18} style={{ color:'var(--brand-mid)', flexShrink:0 }} />
               <input
                 autoFocus
                 value={searchQ}
@@ -339,7 +355,7 @@ export default function Navbar() {
                     setSearchQ('')
                   }
                 }}
-                placeholder="🔍 Search sermons, Bible, hymns, events…"
+                placeholder="Search sermons, Bible, hymns, events…"
                 style={{
                   flex:1, background:'var(--off-white, #f8faf8)',
                   border:'1.5px solid #e2e8f0', borderRadius:10,
@@ -367,9 +383,9 @@ export default function Navbar() {
                 aria-label="Close search"
                 style={{
                   background:'transparent', border:'none', cursor:'pointer',
-                  fontSize:'1.1rem', color:'var(--text-light)', padding:'6px 8px',
+                  color:'var(--text-light)', padding:'6px 8px', display:'flex', alignItems:'center',
                 }}
-              >✕</button>
+              ><X size={18} /></button>
             </div>
           </div>
         </div>
@@ -392,7 +408,7 @@ export default function Navbar() {
             <picture><source srcSet="/logo-sm.webp" type="image/webp" /><img src="/logo.webp" alt="CCG World" width={36} height={36} style={{width:36,height:36,objectFit:'contain',filter:'drop-shadow(0 1px 4px rgba(0,0,0,0.3))'}} /></picture>
             <div style={{color:'white',fontFamily:'var(--font-display)',fontWeight:900,fontSize:'1rem'}}>CCG <span style={{color:'var(--gold)'}}>World</span></div>
           </div>
-          <button onClick={()=>setMenuOpen(false)} style={{color:'rgba(255,255,255,0.6)',background:'none',border:'none',fontSize:'1.4rem',cursor:'pointer',lineHeight:1}}>✕</button>
+          <button onClick={()=>setMenuOpen(false)} style={{color:'rgba(255,255,255,0.6)',background:'none',border:'none',cursor:'pointer',display:'flex',alignItems:'center'}} aria-label="Close menu"><X size={22} /></button>
         </div>
         <nav style={{padding:'10px 0',flex:1}}>
           {/* Mobile Search */}
@@ -404,7 +420,7 @@ export default function Navbar() {
                 onKeyDown={e => {
                   if (e.key === 'Enter' && searchQ.trim()) { navigate('/search?q=' + encodeURIComponent(searchQ.trim())); setMenuOpen(false); setSearchQ('') }
                 }}
-                placeholder="🔍 Search…"
+                placeholder="Search…"
                 style={{ flex: 1, background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 9, padding: '9px 14px', color: 'white', fontFamily: 'var(--font-body)', fontSize: '0.88rem', outline: 'none' }}
               />
               <button
@@ -413,36 +429,36 @@ export default function Navbar() {
               >Go</button>
             </div>
           </div>
-          {NAV_LINKS.map(({to,label})=>(
+          {NAV_LINKS.map(({to,label,Icon})=>(
             <Link key={to} to={to} style={{
-              display:'block',padding:'12px 22px',
+              display:'flex', alignItems:'center', gap:12, padding:'12px 22px',
               color:pathname===to?'var(--gold)':'rgba(255,255,255,0.82)',
               fontWeight:pathname===to?700:400,fontSize:'0.95rem',textDecoration:'none',
               borderLeft:pathname===to?'3px solid var(--gold)':'3px solid transparent',
               transition:'all 0.2s',
-            }}>{label}</Link>
+            }}><Icon size={18} /> {label}</Link>
           ))}
           <LiveLink mobile />
           {activeProg && (
             <Link to="/programme" style={{
-              display:'block', padding:'12px 22px',
+              display:'flex', alignItems:'center', gap:12, padding:'12px 22px',
               color: pathname==='/programme' ? 'var(--gold)' : '#fbbf24',
               fontWeight:700, fontSize:'0.95rem', textDecoration:'none',
               borderLeft: pathname==='/programme' ? '3px solid var(--gold)' : '3px solid rgba(251,191,36,0.4)',
               background:'rgba(251,191,36,0.06)',
-            }}>📅 Programme</Link>
+            }}><Calendar size={18} /> Programme</Link>
           )}
           <Link to="/notifications"
             onClick={() => { localStorage.setItem(BELL_SEEN_KEY, new Date().toISOString()); setUnread(0) }}
             style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 22px', color: pathname === '/notifications' ? 'var(--gold)' : 'rgba(255,255,255,0.82)', fontWeight: pathname === '/notifications' ? 700 : 400, fontSize: '0.95rem', textDecoration: 'none', borderLeft: pathname === '/notifications' ? '3px solid var(--gold)' : '3px solid transparent' }}>
-            <span>🔔 Notifications</span>
+            <span style={{ display:'inline-flex', alignItems:'center', gap:12 }}><Bell size={18} /> Notifications</span>
             {unread > 0 && <span style={{ background: '#ef4444', color: 'white', borderRadius: 10, padding: '1px 7px', fontSize: '0.7rem', fontWeight: 900 }}>{unread}</span>}
           </Link>
           <button
             onClick={toggleTheme}
             style={{ display:'flex', alignItems:'center', gap:12, width:'100%', padding:'12px 22px', background:'transparent', border:'none', cursor:'pointer', fontFamily:'var(--font-body)', color:'rgba(255,255,255,0.75)', fontSize:'0.95rem', borderLeft:'3px solid transparent', textAlign:'left' }}
           >
-            <span>{dark ? '☀️' : '🌙'}</span>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
             <span>{dark ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
 
@@ -457,10 +473,10 @@ export default function Navbar() {
           </div>
 
           <div style={{margin:'12px 20px 6px',fontSize:'0.65rem',fontWeight:700,letterSpacing:'0.18em',textTransform:'uppercase',color:'rgba(255,255,255,0.35)'}}>Offline Resources</div>
-          {OFFLINE_LINKS.map(({to,label,sub})=>(
+          {OFFLINE_LINKS.map(({to,label,Icon})=>(
             <Link key={to} to={to} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'10px 22px',color:'rgba(255,255,255,0.75)',fontSize:'0.9rem',textDecoration:'none'}}>
-              <span>{label}</span>
-              <span style={{fontSize:'0.62rem',color:'var(--brand-light)',fontWeight:700}}>✅ Offline</span>
+              <span style={{ display:'inline-flex', alignItems:'center', gap:10 }}><Icon size={16} /> {label}</span>
+              <span style={{fontSize:'0.62rem',color:'var(--brand-light)',fontWeight:700,display:'inline-flex',alignItems:'center',gap:3}}><CheckCircle2 size={11} /> Offline</span>
             </Link>
           ))}
         </nav>
@@ -479,7 +495,7 @@ export default function Navbar() {
               <button onClick={signOut} style={{width:'100%',padding:'11px',borderRadius:10,border:'1px solid rgba(255,255,255,0.15)',background:'transparent',color:'rgba(255,255,255,0.6)',cursor:'pointer',fontFamily:'var(--font-body)',fontSize:'0.85rem'}}>Sign Out</button>
             </div>
           ) : (
-            <Link to="/timeline" className="btn btn-gold" style={{width:'100%',justifyContent:'center',padding:'12px'}}>🌐 Join Community</Link>
+            <Link to="/timeline" className="btn btn-gold" style={{width:'100%',justifyContent:'center',padding:'12px'}}><Globe size={16} /> Join Community</Link>
           )}
           <Link to="/admin" style={{display:'block',textAlign:'center',marginTop:12,color:'rgba(255,255,255,0.25)',fontSize:'0.7rem'}}>Admin Panel</Link>
           <div style={{ marginTop: 16, display: 'flex', justifyContent: 'center' }}>
@@ -491,11 +507,11 @@ export default function Navbar() {
       {/* Mobile Bottom Navigation Bar (5 Native Tabs) */}
       <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
         {[
-          { to:'/',         icon:'🏠', label:'Home' },
-          { to:'/bible',    icon:'📖', label:'Read' },
-          { to:'/sermons',  icon:'📒', label:'Watch' },
-          { to:'/timeline', icon:'🌐', label:'Community' },
-        ].map(({ to, icon, label }) => {
+          { to:'/',         Icon: Home,     label:'Home' },
+          { to:'/bible',    Icon: BookOpen, label:'Read' },
+          { to:'/sermons',  Icon: Clapperboard, label:'Watch' },
+          { to:'/timeline', Icon: Globe,    label:'Community' },
+        ].map(({ to, Icon, label }) => {
           const active = pathname === to
           return (
             <Link
@@ -507,7 +523,7 @@ export default function Navbar() {
                 fontWeight: active ? 800 : 500,
               }}
             >
-              <span style={{ fontSize:'1.2rem', lineHeight:1 }}>{icon}</span>
+              <Icon size={20} strokeWidth={active ? 2.4 : 1.9} />
               <span style={{ fontSize:'0.65rem', letterSpacing:'0.02em' }}>{label}</span>
             </Link>
           )
@@ -521,7 +537,7 @@ export default function Navbar() {
             background:'none', border:'none', cursor:'pointer', fontFamily:'var(--font-body)',
           }}
         >
-          <span style={{ fontSize:'1.2rem', lineHeight:1 }}>☰</span>
+          <Menu size={20} strokeWidth={menuOpen ? 2.4 : 1.9} />
           <span style={{ fontSize:'0.65rem', letterSpacing:'0.02em' }}>More</span>
         </button>
       </nav>
