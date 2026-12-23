@@ -145,7 +145,7 @@ export default function Home() {
         {!poster&&<div className="artifact-scroll">Scroll <span>↓</span></div>}
       </section>
 
-      <main className="artifact-home">
+      <div className="artifact-home">
         <section className="artifact-section" id="worship">
           <div className="artifact-heading"><div><small>01 · Worship</small><h2>Come as you are,<br/><em>worship with us.</em></h2></div><Link to="/live">Explore worship →</Link></div>
           <div className="artifact-grid four">
@@ -194,7 +194,7 @@ export default function Home() {
           <div><small>Take it with you</small><h2>Lampstand</h2><p>The KJV Bible app with audio, hymns and daily devotionals.</p><a href="https://lampstand.ccgworld.org/" target="_blank" rel="noreferrer">Explore Lampstand ↗</a></div>
           <div className="artifact-play"><b>▣</b><strong>CCG World on Google Play</strong><span>Coming soon.</span></div>
         </section>
-      </main>
+      </div>
 
       <footer className="artifact-footer">
         <div className="artifact-footer-brand">CCG <span>World</span></div>
