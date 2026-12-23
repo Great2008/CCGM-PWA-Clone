@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import RouteSEO from './components/RouteSEO'
 
 const Home = lazy(() => import('./pages/Home'))
+const Read = lazy(() => import('./pages/Read'))
 const About = lazy(() => import('./pages/About'))
 const Sermons = lazy(() => import('./pages/Sermons'))
 const Events = lazy(() => import('./pages/Events'))
@@ -94,6 +95,7 @@ export default function App() {
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/read" element={<Read />} />
               <Route path="/about" element={<About />} />
               <Route path="/sermons" element={<Sermons />} />
               <Route path="/events" element={<Events />} />
