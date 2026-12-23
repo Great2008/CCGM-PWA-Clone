@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import { AuthProvider } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
+import { HelmetProvider } from 'react-helmet-async'
 
 const rootElement = document.getElementById('root')
 
@@ -27,7 +28,7 @@ function mount(Component, withAppProviders = false) {
   const app = withAppProviders
     ? <BrowserRouter><AuthProvider><ThemeProvider><Component /></ThemeProvider></AuthProvider></BrowserRouter>
     : <Component />
-  createRoot(rootElement).render(<StrictMode>{app}</StrictMode>)
+  createRoot(rootElement).render(<StrictMode><HelmetProvider>{app}</HelmetProvider></StrictMode>)
   window.__ccgHideSplash?.()
 }
 
