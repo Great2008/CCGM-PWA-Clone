@@ -397,7 +397,7 @@ export default function Navbar() {
       {/* Mobile drawer */}
       <div style={{
         position:'fixed',top:0,right:0,bottom:0,zIndex:1000,
-        width:'min(300px,85vw)',background:'var(--brand-deep)',
+        width:'100vw',maxWidth:'100vw',background:'var(--brand-deep)',
         transform:menuOpen?'translateX(0)':'translateX(100%)',
         transition:'transform 0.3s cubic-bezier(0.4,0,0.2,1)',
         display:'flex',flexDirection:'column',
@@ -420,7 +420,7 @@ export default function Navbar() {
                 onKeyDown={e => {
                   if (e.key === 'Enter' && searchQ.trim()) { navigate('/search?q=' + encodeURIComponent(searchQ.trim())); setMenuOpen(false); setSearchQ('') }
                 }}
-                placeholder="Search…"
+                placeholder="Search sermons, hymns, the Bible"
                 style={{ flex: 1, background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 9, padding: '9px 14px', color: 'white', fontFamily: 'var(--font-body)', fontSize: '0.88rem', outline: 'none' }}
               />
               <button
