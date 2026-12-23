@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { BookOpen, X, Share2, Check } from 'lucide-react'
-import supabase from '../lib/supabase'
+import { getSiteSetting } from '../lib/siteSettings'
 
 const BG_COLORS = [
   { label:'Deep Green', value:'linear-gradient(135deg,#0a2612,#166534)' },
@@ -12,7 +12,8 @@ const BG_COLORS = [
 ]
 const DEFAULT_BG = BG_COLORS[0].value
 
-const DISMISS_KEY = 'ccg-daily-verse-dismissed'
+const STORAGE_KEY = 'ccgm-verse-dismissed'
+const API_CACHE_KEY = 'ccgm-verse-api-cache'
 
 const FALLBACK_VERSE = {
   reference: 'John 3:16',
@@ -25,6 +26,7 @@ export default function DailyVerseBanner() {
   const [expanded, setExpanded]   = useState(false)
   const [dismissed, setDismissed] = useState(false)
   const [copied, setCopied]       = useState(false)
+  const [loading, setLoading]     = useState(true)
 
   const todayKey = new Date().toISOString().slice(0, 10)
   const todayLabel = new Date().toLocaleDateString('en-GB', {
@@ -34,27 +36,90 @@ export default function DailyVerseBanner() {
   })
 
   useEffect(() => {
+    const today = new Date().toISOString().split('T')[0]
+
     try {
-      if (localStorage.getItem(DISMISS_KEY) === todayKey) {
+      if (localStorage.getItem(STORAGE_KEY) === today) {
         setDismissed(true)
+        setLoading(false)
         return
       }
-    } catch {}
+    } catch (_) {}
 
     let cancelled = false
-    supabase
-      .from('daily_verses')
-      .select('reference, text, reflection')
-      .eq('verse_date', todayKey)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (cancelled) return
-        setVerse(data?.reference ? data : FALLBACK_VERSE)
-      })
-      .catch(() => {
-        if (!cancelled) setVerse(FALLBACK_VERSE)
-      })
 
+    async function fetchApiVerse() {
+      // OurManna's verse changes daily. Reuse today's cached response.
+      try {
+        const cached = JSON.parse(localStorage.getItem(API_CACHE_KEY) || 'null')
+        if (cached?.date === today && cached?.text && cached?.reference) {
+          return { text: cached.text, reference: cached.reference }
+        }
+      } catch (_) {}
+
+      try {
+        const response = await fetch('https://beta.ourmanna.com/api/v1/get/?format=json')
+        if (!response.ok) throw new Error('OurManna API request failed')
+        const payload = await response.json()
+        const text = payload?.verse?.details?.text?.trim()
+        const reference = payload?.verse?.details?.reference?.trim()
+
+        if (text && reference) {
+          try {
+            localStorage.setItem(API_CACHE_KEY, JSON.stringify({ date: today, text, reference }))
+          } catch (_) {}
+          return { text, reference }
+        }
+      } catch (_) {}
+
+      return {
+        text: FALLBACK_VERSE.text,
+        reference: FALLBACK_VERSE.reference,
+      }
+    }
+
+    async function loadVerse() {
+      try {
+        // 1. Admin-selected verse takes priority when its override date is today.
+        const override = await getSiteSetting('daily_verse')
+        if (cancelled) return
+
+        if (override?.reference && override?.text && override?.override_date === today) {
+          setVerse({
+            text: override.text,
+            reference: override.reference,
+            reflection: override.reflection || '',
+            bg: override.bg_color || DEFAULT_BG,
+            source: 'admin',
+          })
+          setLoading(false)
+          return
+        }
+
+        // 2. Otherwise fetch today's verse from OurManna, using the date cache.
+        const apiVerse = await fetchApiVerse()
+        if (cancelled) return
+        setVerse({
+          text: apiVerse.text,
+          reference: apiVerse.reference,
+          reflection: '',
+          bg: override?.bg_color || DEFAULT_BG,
+          source: 'api',
+        })
+      } catch (_) {
+        if (!cancelled) {
+          setVerse({
+            ...FALLBACK_VERSE,
+            bg: DEFAULT_BG,
+            source: 'fallback',
+          })
+        }
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    loadVerse()
     return () => { cancelled = true }
   }, [todayKey])
 
@@ -62,7 +127,7 @@ export default function DailyVerseBanner() {
     e?.stopPropagation()
     setExpanded(false)
     setDismissed(true)
-    try { localStorage.setItem(DISMISS_KEY, todayKey) } catch {}
+    try { localStorage.setItem(STORAGE_KEY, todayKey) } catch {}
   }
 
   const handleShare = () => {
@@ -73,7 +138,7 @@ export default function DailyVerseBanner() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  if (dismissed || !verse) return null
+  if (loading || dismissed || !verse) return null
 
   return (
     <div className="ccg-daily-verse-wrap">
