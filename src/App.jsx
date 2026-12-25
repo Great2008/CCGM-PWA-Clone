@@ -34,6 +34,7 @@ function AppInner() {
   const { user } = useAuth()
   return (
     <>
+      <div className="public-app">
       <Navbar />
       <main style={{ overflowX: 'hidden' }}>
         <Routes>
@@ -66,6 +67,7 @@ function AppInner() {
       <PushPrompt user={user} />
       <SuspensionNotice />
       <Analytics />
+      </div>
     </>
   )
 }
