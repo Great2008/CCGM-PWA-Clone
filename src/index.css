@@ -514,7 +514,7 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
 
 /* Footer copy was intentionally translucent; raise it for readable contrast. */
 [data-theme="dark"] .public-app footer p,
-[data-theme="dark"] .public-app footer a,
+[data-theme="dark"] .public-app footer a:not([style*="color: var(--gold)"]),
 [data-theme="dark"] .public-app footer div[style*="rgba(255,255,255,0.62)"],
 [data-theme="dark"] .public-app footer span[style*="rgba(255,255,255,0.62)"] {
   color: #c0d2c5 !important;
@@ -545,4 +545,8 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
 [data-theme="dark"] .public-app :focus-visible {
   outline: 2px solid #91dfad;
   outline-offset: 3px;
+}
+
+[data-theme="dark"] .public-app footer a[style*="color: var(--gold)"] {
+  color: #fcd34d !important;
 }
