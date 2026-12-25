@@ -407,3 +407,142 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   .hero-ctas a { width: 100%; max-width: 280px; justify-content: center !important; }
 }
 
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PUBLIC SITE DARK-THEME CONTRAST PASS
+   Scoped to .public-app so the separate admin interface is not changed.
+   Preserve existing hero photography, greeting backgrounds and gradients.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-theme="dark"] .public-app {
+  /* Readable text hierarchy on the existing forest-dark surfaces. */
+  --text-dark:  #e7f0e9;
+  --text-mid:   #c0d2c5;
+  --text-light: #a6bcad;
+  --text-muted: #91a99a;
+
+  /* Card/panel surfaces remain distinct from the page background. */
+  --white:      #17221b;
+  --milk:       #19251e;
+  --cream:      #1a251f;
+  --off-white:  #0d1510;
+  --brand-pale: #203629;
+  --brand-mist: #17291e;
+  --brand-dark: #80c99b;
+  --green-deep: #8bd3a5;
+  --green-mid:  #78c997;
+  --green-light:#91dfad;
+  color: var(--text-dark);
+}
+
+/* Text tokens are deliberately brighter than the previous muted greens. */
+[data-theme="dark"] .public-app .section-title,
+[data-theme="dark"] .public-app h1[style*="color: var(--brand-deep)"],
+[data-theme="dark"] .public-app h2[style*="color: var(--brand-deep)"],
+[data-theme="dark"] .public-app h3[style*="color: var(--brand-deep)"],
+[data-theme="dark"] .public-app h4[style*="color: var(--brand-deep)"],
+[data-theme="dark"] .public-app [style*="color: var(--brand-deep)"] {
+  color: #a0ddb4 !important;
+}
+
+[data-theme="dark"] .public-app [style*="color: var(--brand-mid)"],
+[data-theme="dark"] .public-app [style*="color: var(--green-deep)"] {
+  color: #8bd3a5 !important;
+}
+
+[data-theme="dark"] .public-app [style*="color: var(--text-dark)"] {
+  color: #e7f0e9 !important;
+}
+[data-theme="dark"] .public-app [style*="color: var(--text-mid)"] {
+  color: #c0d2c5 !important;
+}
+[data-theme="dark"] .public-app [style*="color: var(--text-light)"],
+[data-theme="dark"] .public-app [style*="color: var(--text-muted)"] {
+  color: #a6bcad !important;
+}
+
+/* Keep card surfaces and their boundaries perceptible without flattening
+   deliberately dark hero/feature sections. */
+[data-theme="dark"] .public-app .card,
+[data-theme="dark"] .public-app [style*="background: white"],
+[data-theme="dark"] .public-app [style*="background:white"],
+[data-theme="dark"] .public-app [style*="background: 'white'"],
+[data-theme="dark"] .public-app [style*="background:'white'"] {
+  background: #17221b !important;
+  color: #e7f0e9 !important;
+  border-color: #35483b;
+}
+
+[data-theme="dark"] .public-app .tag,
+[data-theme="dark"] .public-app [style*="background: var(--brand-pale)"],
+[data-theme="dark"] .public-app [style*="background:var(--brand-pale)"] {
+  background: #203629 !important;
+  color: #c5e8d0 !important;
+}
+
+/* Inputs, selects, textareas, and search controls. */
+[data-theme="dark"] .public-app input,
+[data-theme="dark"] .public-app textarea,
+[data-theme="dark"] .public-app select {
+  background-color: #1b2921;
+  color: #e7f0e9;
+  border-color: #52685a !important;
+  caret-color: #a0ddb4;
+}
+[data-theme="dark"] .public-app input::placeholder,
+[data-theme="dark"] .public-app textarea::placeholder {
+  color: #a6bcad !important;
+  opacity: 1;
+}
+[data-theme="dark"] .public-app input:focus,
+[data-theme="dark"] .public-app textarea:focus,
+[data-theme="dark"] .public-app select:focus {
+  border-color: #78c997 !important;
+  outline-color: #78c997;
+  box-shadow: 0 0 0 3px rgba(120,201,151,0.22);
+}
+
+/* Borders and separators should remain visible on dark cards. */
+[data-theme="dark"] .public-app [style*="border: 1px solid #"],
+[data-theme="dark"] .public-app [style*="border: 1.5px solid #"],
+[data-theme="dark"] .public-app [style*="border-bottom: 1px solid #"],
+[data-theme="dark"] .public-app [style*="borderTop: '1px solid #"],
+[data-theme="dark"] .public-app [style*="border-top: 1px solid #"] {
+  border-color: #35483b !important;
+}
+
+/* Footer copy was intentionally translucent; raise it for readable contrast. */
+[data-theme="dark"] .public-app footer p,
+[data-theme="dark"] .public-app footer a,
+[data-theme="dark"] .public-app footer div[style*="rgba(255,255,255,0.62)"],
+[data-theme="dark"] .public-app footer span[style*="rgba(255,255,255,0.62)"] {
+  color: #c0d2c5 !important;
+}
+[data-theme="dark"] .public-app footer [style*="rgba(255,255,255,0.4)"],
+[data-theme="dark"] .public-app footer [style*="rgba(255,255,255,0.35)"],
+[data-theme="dark"] .public-app footer [style*="rgba(255,255,255,0.28)"],
+[data-theme="dark"] .public-app footer [style*="rgba(255,255,255,0.3)"] {
+  color: #a6bcad !important;
+}
+
+/* Ensure inactive mobile navigation remains legible. */
+[data-theme="dark"] .public-app .mobile-bottom-item {
+  color: #b7cbbd;
+}
+[data-theme="dark"] .public-app .mobile-bottom-nav {
+  background: #111d15;
+  border-top-color: #35483b;
+}
+
+/* Text on gold controls stays dark for strong contrast. */
+[data-theme="dark"] .public-app .btn-gold,
+[data-theme="dark"] .public-app [style*="background: var(--gold)"] {
+  color: #182016;
+}
+
+/* Do not dim meaningful icons, focus indicators, or disabled-state labels. */
+[data-theme="dark"] .public-app :focus-visible {
+  outline: 2px solid #91dfad;
+  outline-offset: 3px;
+}
